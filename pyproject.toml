@@ -1,0 +1,52 @@
+# PDFPilot-CLI
+# Lightweight Terminal PDF Intelligent Processing Engine
+# 轻量级终端 PDF 智能处理引擎
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdfpilot-cli"
+version = "1.0.0"
+description = "🦞 PDFPilot-CLI - Lightweight Terminal PDF Intelligent Processing Engine | 轻量级终端PDF智能处理引擎"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "PDFPilot Team"}
+]
+keywords = ["pdf", "cli", "merge", "split", "compress", "watermark", "encrypt", "terminal", "tui"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Utilities",
+    "Topic :: Desktop Environment :: Command Line Utilities",
+]
+dependencies = [
+    "pypdf>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+pdfpilot = "pdfpilot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
